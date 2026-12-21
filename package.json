@@ -11,29 +11,29 @@
     "prepare": "husky install"
   },
   "engines": {
-    "node": "^18.13.0 || ^20.9.0"
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "20.3.36",
-    "@angular/common": "20.3.36",
-    "@angular/compiler": "20.3.36",
-    "@angular/core": "20.3.36",
-    "@angular/forms": "20.3.36",
-    "@angular/platform-browser": "20.3.36",
-    "@angular/platform-browser-dynamic": "20.3.36",
-    "@angular/router": "20.3.36",
-    "@rx-angular/cdk": "^20.1.1",
-    "@rx-angular/template": "^20.1.0",
+    "@angular/animations": "21.2.28",
+    "@angular/common": "21.2.28",
+    "@angular/compiler": "21.2.28",
+    "@angular/core": "21.2.28",
+    "@angular/forms": "21.2.28",
+    "@angular/platform-browser": "21.2.28",
+    "@angular/platform-browser-dynamic": "21.2.28",
+    "@angular/router": "21.2.28",
+    "@rx-angular/cdk": "^21.1.1",
+    "@rx-angular/template": "^21.2.1",
     "marked": "^11.1.0",
     "rxjs": "^7.4.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^20.3.43",
-    "@angular/cli": "^20.3.43",
-    "@angular/compiler-cli": "20.3.36",
+    "@angular-devkit/build-angular": "^21.2.34",
+    "@angular/cli": "^21.2.34",
+    "@angular/compiler-cli": "21.2.28",
     "@types/jasmine": "~4.3.0",
     "@types/marked": "^6.0.0",
     "husky": "^8.0.3",
@@ -45,7 +45,7 @@
     "karma-jasmine-html-reporter": "~2.0.0",
     "lint-staged": "^15.2.0",
     "prettier": "^3.1.1",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.3"
   },
   "lint-staged": {
     "*.{ts,html,css,json,md}": "prettier --write"

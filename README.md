@@ -91,7 +91,7 @@ curl -X POST https://conduit-api.bondaracademy.com/api/articles \
 
 ## Running the app locally
 
-Requires Node.js `^18.13.0 || ^20.9.0`.
+Requires Node.js `^20.19.0 || ^22.12.0 || >=24.0.0`.
 
 1. Install dependencies:
 
@@ -131,7 +131,7 @@ Then open http://localhost:8080/.
 
 ## Tech stack
 
-- Angular 18 (standalone components, lazy-loaded routes)
+- Angular 21 (standalone components, built-in control flow, lazy-loaded routes)
 - RxJS and RxAngular
 - `marked` for rendering article Markdown
 - nginx for serving the production build
