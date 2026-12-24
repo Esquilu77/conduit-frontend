@@ -118,6 +118,19 @@ The local app uses the hosted Bondar Academy API, so you don't need to run a bac
 | `npm test`      | Run unit tests with Karma                     |
 | `npm run lint`  | Lint the project                              |
 
+## End-to-end tests
+
+The project uses [Playwright](https://playwright.dev/). Tests live in `e2e/` and run in Chromium, Firefox and WebKit. The dev server starts automatically if it isn't already running.
+
+```bash
+npx playwright install   # once, downloads the browsers
+npm run e2e              # run all tests
+npm run e2e:ui           # run in UI mode
+npm run e2e:report       # open the last HTML report
+```
+
+The tests use the shared hosted API, so clean up any data they create.
+
 ## Docker
 
 The repository includes a `Dockerfile` that builds the app and serves it with nginx on port `8080`:

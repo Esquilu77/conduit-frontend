@@ -16,6 +16,11 @@ npm start          # dev server on http://localhost:4200
 npm run build      # production build; app is in dist/angular-conduit/browser
 npx prettier --check --end-of-line auto src   # formatting check that ignores CRLF checkouts
 
+npx playwright install                        # once, downloads the browsers
+npm run e2e        # Playwright tests in all browsers; starts the dev server if needed
+npx playwright test e2e/smoke.spec.ts --project=chromium   # one file, one browser
+npx tsc -p e2e     # type-check the tests; Playwright itself does not
+
 docker build -t conduit-frontend .
 docker run -p 8080:8080 conduit-frontend      # nginx on http://localhost:8080
 ```
@@ -24,7 +29,7 @@ State of the test and lint scripts:
 
 - `npm test` (Karma + Jasmine) currently fails with `TS18003: No inputs were found`, because the repo has no `*.spec.ts` files. Once specs exist, run a single one with `npx ng test --watch=false --include=src/app/path/to/file.spec.ts`.
 - `npm run lint` does not work: `angular.json` has no `lint` target and ESLint is not installed.
-- No E2E framework is installed.
+- E2E tests use Playwright (`playwright.config.ts`, specs in `e2e/`). They run against the shared hosted API, so prefer read-only tests or mocked responses, and clean up any data a test creates.
 
 The Husky pre-commit hook runs lint-staged, which applies `prettier --write` to staged files.
 
