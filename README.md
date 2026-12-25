@@ -111,12 +111,28 @@ The local app uses the hosted Bondar Academy API, so you don't need to run a bac
 
 ## Scripts
 
-| Command         | Description                                   |
-| --------------- | --------------------------------------------- |
-| `npm start`     | Start the dev server on http://localhost:4200 |
-| `npm run build` | Build the app into the `dist/` directory      |
-| `npm test`      | Run unit tests with Karma                     |
-| `npm run lint`  | Lint the project                              |
+| Command              | Description                                   |
+| -------------------- | --------------------------------------------- |
+| `npm start`          | Start the dev server on http://localhost:4200 |
+| `npm run build`      | Build the app into the `dist/` directory      |
+| `npm test`           | Run unit tests with Karma                     |
+| `npm run lint`       | Lint the project                              |
+| `npm run e2e`        | Run the Playwright end-to-end tests           |
+| `npm run e2e:ui`     | Run the Playwright tests in UI mode           |
+| `npm run e2e:report` | Open the last Playwright HTML report          |
+
+## End-to-end tests
+
+The Playwright tests live in `tests/`. Install the browser once, then run them:
+
+```bash
+npx playwright install chromium
+npm run e2e
+```
+
+The dev server starts automatically if it isn't already running. To test another deployment, set the `BASE_URL` environment variable, for example to `https://conduit.bondaracademy.com`.
+
+The tests register uniquely named users (`pw_...`) on the shared API. These accounts can't be deleted.
 
 ## Docker
 

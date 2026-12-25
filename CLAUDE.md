@@ -12,6 +12,12 @@ npm start          # dev server on http://localhost:4200
 npm run build      # production build to dist/angular-conduit/browser
 npx prettier --write <files>   # formatting; also run on staged files by the husky pre-commit hook
 
+# End-to-end tests (Playwright; starts the dev server if it is not running)
+npx playwright install chromium   # once
+npm run e2e
+npx playwright test -g "wrong password"   # tests matching a title
+npx tsc -p tests/tsconfig.json    # type-check the tests
+
 # Unit tests (Karma + Jasmine)
 npx ng test --watch=false --browsers=ChromeHeadless
 npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/path/to/file.spec.ts   # single file
@@ -19,9 +25,8 @@ npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/path/to/fi
 
 Current state of the scripts:
 
-- `npm test` fails with TS18003 ("No inputs were found") because the repo has no `*.spec.ts` files yet.
+- `npm test` fails with TS18003 ("No inputs were found") because there are no `*.spec.ts` files under `src/` yet.
 - `npm run lint` fails: `angular.json` has no lint target and ESLint isn't installed. Use `npm run build` for type and strict-template checking.
-- Playwright output directories are gitignored, but Playwright is not a dependency and there is no config or tests for it.
 
 ## Architecture
 
@@ -40,6 +45,14 @@ Standalone components only (no NgModules), bootstrapped in `src/main.ts` with zo
 **Article lists.** `ArticleListComponent` backs the home, profile and favorites lists. It is driven by an `ArticleListConfig` (`type: "feed"` uses `/articles/feed`, anything else `/articles`, plus filters). It re-queries when the `config` input receives a new object reference, so replace the config rather than mutating it.
 
 **Conventions.** Services unwrap API envelopes (`{ article }`, `{ comments }`) with `map`, except `UserService`, which returns `{ user }`. Subscriptions use `takeUntilDestroyed(this.destroyRef)`.
+
+## End-to-end tests
+
+`tests/` holds the Playwright specs, page objects (`pages/`), user helpers (`helpers/user.ts`) and fixtures (`fixtures.ts`; import `test` and `expect` from there). `BASE_URL` runs them against another deployment.
+
+- Users created by tests are permanent on the shared API. Use `sharedUser` (one per worker) for tests that only read, and `newUser` for tests that change the account.
+- For logged-in tests, override `storageState` with `storageStateWithToken`.
+- Known app bugs are marked with `test.fail()` right before the affected assertion. When a bug is fixed, the test reports "Expected to fail, but passed": remove the marker.
 
 ## Gotchas
 

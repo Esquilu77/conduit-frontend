@@ -49,4 +49,5 @@ gha-creds-*.json
 
 # Test
 /playwright-report
+/blob-report
 /test-results
